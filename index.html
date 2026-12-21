@@ -239,26 +239,41 @@
             transform: translateY(-3px);
         }
 
-        /* Contenedor de la imagen Premium debajo de los botones */
+        /* Contenedor de las 3 cartas Premium debajo de los botones */
         .premium-container {
             width: 100%;
+            max-width: 1180px;
             display: flex;
             justify-content: center;
-            margin-top: 1rem;
+            align-items: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            margin: 1.25rem auto 0;
         }
 
         .premium-banner {
-            height: auto; 
-            max-height: 240px; /* El doble de grande que antes (era 120px) */
-            max-width: 90%;
+            height: auto;
+            width: min(31%, 340px);
+            max-height: 480px;
             object-fit: contain;
-            border-radius: 8px;
-            box-shadow: 0 0 20px rgba(255, 107, 0, 0.3);
-            transition: transform 0.3s ease;
+            border-radius: 10px;
+            box-shadow: 0 0 24px rgba(255, 107, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .premium-banner:hover {
-            transform: scale(1.02);
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 0 32px rgba(255, 107, 0, 0.55), 0 14px 34px rgba(0, 0, 0, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            .premium-container {
+                gap: 1rem;
+            }
+            .premium-banner {
+                width: min(85%, 300px);
+                max-height: 420px;
+            }
         }
 
         /* --- Lore Section --- */
@@ -837,9 +852,11 @@
             </div>
         </div>
 
-        <!-- Imagen Premium debajo de los botones -->
+        <!-- 3 cartas Premium debajo de los botones -->
         <div class="premium-container">
-            <img id="premium-img" src="" alt="Premium" class="premium-banner">
+            <img src="https://paramoccg.com/1.webp" alt="Páramo CCG Carta 1" class="premium-banner">
+            <img src="https://paramoccg.com/2.webp" alt="Páramo CCG Carta 2" class="premium-banner">
+            <img src="https://paramoccg.com/3.webp" alt="Páramo CCG Carta 3" class="premium-banner">
         </div>
     </section>
 
@@ -1424,7 +1441,8 @@
             }
 
             // Imagen Premium y Clanes
-            document.getElementById('premium-img').src = translations[lang].premiumImg;
+            const premiumImgEl = document.getElementById('premium-img');
+            if (premiumImgEl) premiumImgEl.src = translations[lang].premiumImg;
             document.getElementById('img-clan-asfalto').src = translations[lang].imgAsfalto;
             document.getElementById('img-clan-polvora').src = translations[lang].imgPolvora;
             document.getElementById('img-clan-sombra').src = translations[lang].imgSombra;
